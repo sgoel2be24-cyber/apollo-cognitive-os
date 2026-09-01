@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "dimension": {
+      "minimum": 1,
+      "title": "Dimension",
+      "type": "integer"
+    },
+    "fingerprint": {
+      "title": "Fingerprint",
+      "type": "string"
+    },
+    "max_tokens": {
+      "minimum": 1,
+      "title": "Max Tokens",
+      "type": "integer"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "normalize": {
+      "title": "Normalize",
+      "type": "boolean"
+    },
+    "provider": {
+      "title": "Provider",
+      "type": "string"
+    },
+    "query_instruction": {
+      "default": "",
+      "title": "Query Instruction",
+      "type": "string"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider",
+    "model_id",
+    "revision",
+    "dimension",
+    "max_tokens",
+    "normalize",
+    "fingerprint"
+  ],
+  "title": "ProviderIdentity",
+  "type": "object"
+}

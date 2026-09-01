@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "frozen": false,
+  "questions": [
+    {
+      "id": "private-q01",
+      "question": "<private question>",
+      "reasoning_mode": "evidence_lookup",
+      "expected_sources": [{"schema_version":"1.0","path":"<note.md>","heading":"<heading>","block_id":null,"line_start":null,"line_end":null}],
+      "required_evidence": ["<human-authored evidence criterion>"],
+      "acceptable_abstention_conditions": [],
+      "hard_negatives": [],
+      "privacy": "private"
+    }
+  ]
+}

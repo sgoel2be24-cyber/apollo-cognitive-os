@@ -1,0 +1,39 @@
+# Local APOLLO data, indexes, downloaded models, and runtimes
+.apollo/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Machine-specific configuration
+apollo.local.toml
+apollo.synthetic.local.toml
+.env
+.env.*
+!.env.example
+
+# Private evaluation inputs and results
+private-evals/*
+!private-evals/README.md
+!private-evals/template.example.json
+
+# Python environments, caches, and build output
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~

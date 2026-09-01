@@ -1,0 +1,81 @@
+schema_version = "1.0"
+vault_path = "fixtures/synthetic-vault"
+data_path = ".apollo/data"
+sandbox_path = ".apollo/sandbox"
+read_only = true
+existing_note_writes_enabled = false
+
+[privacy]
+excluded_paths = [".obsidian", ".git"]
+excluded_globs = ["**/*.key", "**/*.pem", "**/.env", "**/.env.*"]
+excluded_frontmatter_markers = ["private", "apollo_exclude"]
+detect_secrets = true
+max_file_size_bytes = 5242880
+reject_binary = true
+
+[logging]
+level = "INFO"
+file_enabled = false
+redact_secrets = true
+
+[models]
+runtime = "none"
+endpoint = "http://127.0.0.1:11434"
+model = ""
+allow_downloads = false
+
+[embeddings]
+provider = "fake"
+model_id = "apollo/fake-embedding-v1"
+revision = "deterministic-v1"
+dimension = 32
+max_tokens = 512
+batch_size = 32
+normalize = true
+query_instruction = ""
+allow_downloads = false
+chunk_max_characters = 1600
+chunk_overlap_characters = 160
+
+[retrieval]
+max_files = 100
+max_spans = 40
+max_context_characters = 60000
+semantic_candidates = 50
+hybrid_rrf_k = 60
+lexical_weight = 0.6
+semantic_weight = 0.4
+
+[generation]
+enabled = false
+provider = "none"
+model_id = ""
+publisher = ""
+revision = ""
+artifact = ""
+artifact_sha256 = ""
+runtime_version = ""
+tokenizer_id = ""
+quantization = ""
+device = "cpu"
+context_tokens = 4096
+max_output_tokens = 512
+temperature = 0.0
+top_p = 0.9
+seed = 42
+stop_sequences = []
+timeout_seconds = 180
+threads = 4
+retrieval_mode = "lexical_first"
+evidence_candidates = 10
+evidence_source_limit = 4
+total_evidence_tokens = 2200
+per_source_tokens = 800
+repair_enabled = true
+max_repair_attempts = 1
+answer_mode = "concise"
+offline = true
+persist_history = false
+allow_downloads = false
+citation_validation_mandatory = true
+minimum_claim_support_overlap = 0.2

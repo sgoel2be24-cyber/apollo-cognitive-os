@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "embedded_chunks": {
+      "minimum": 0,
+      "title": "Embedded Chunks",
+      "type": "integer"
+    },
+    "errors": {
+      "minimum": 0,
+      "title": "Errors",
+      "type": "integer"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "provider_fingerprint": {
+      "title": "Provider Fingerprint",
+      "type": "string"
+    },
+    "removed_chunks": {
+      "minimum": 0,
+      "title": "Removed Chunks",
+      "type": "integer"
+    },
+    "reused_chunks": {
+      "minimum": 0,
+      "title": "Reused Chunks",
+      "type": "integer"
+    },
+    "scanned_chunks": {
+      "minimum": 0,
+      "title": "Scanned Chunks",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "failed",
+        "rolled_back"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "provider_fingerprint",
+    "status",
+    "scanned_chunks",
+    "embedded_chunks",
+    "reused_chunks",
+    "removed_chunks",
+    "errors",
+    "duration_ms"
+  ],
+  "title": "EmbeddingRun",
+  "type": "object"
+}

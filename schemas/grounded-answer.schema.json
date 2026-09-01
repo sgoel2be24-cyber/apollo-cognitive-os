@@ -1,0 +1,657 @@
+{
+  "$defs": {
+    "AnswerStatus": {
+      "enum": [
+        "answered",
+        "partially_answered",
+        "insufficient_evidence",
+        "conflicting_evidence",
+        "generation_failed",
+        "validation_failed"
+      ],
+      "title": "AnswerStatus",
+      "type": "string"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Id"
+        },
+        "heading_path": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Heading Path",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "internal_block_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Internal Block Id"
+        },
+        "normalized_path": {
+          "title": "Normalized Path",
+          "type": "string"
+        },
+        "note_id": {
+          "title": "Note Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "id",
+        "note_id",
+        "normalized_path",
+        "span"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Contradiction": {
+      "additionalProperties": false,
+      "properties": {
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 2,
+          "title": "Citations",
+          "type": "array"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "evidence_ids",
+        "citations"
+      ],
+      "title": "Contradiction",
+      "type": "object"
+    },
+    "GenerationControls": {
+      "additionalProperties": false,
+      "properties": {
+        "max_output_tokens": {
+          "minimum": 1,
+          "title": "Max Output Tokens",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "stop_sequences": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stop Sequences",
+          "type": "array"
+        },
+        "structured": {
+          "default": true,
+          "title": "Structured",
+          "type": "boolean"
+        },
+        "temperature": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "timeout_seconds": {
+          "minimum": 1,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        },
+        "top_p": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Top P",
+          "type": "number"
+        }
+      },
+      "required": [
+        "temperature",
+        "top_p",
+        "seed",
+        "max_output_tokens",
+        "timeout_seconds"
+      ],
+      "title": "GenerationControls",
+      "type": "object"
+    },
+    "GenerationIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "title": "Artifact",
+          "type": "string"
+        },
+        "artifact_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Artifact Sha256",
+          "type": "string"
+        },
+        "context_tokens": {
+          "minimum": 512,
+          "title": "Context Tokens",
+          "type": "integer"
+        },
+        "device": {
+          "const": "cpu",
+          "default": "cpu",
+          "title": "Device",
+          "type": "string"
+        },
+        "fingerprint": {
+          "default": "",
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "max_output_tokens": {
+          "minimum": 1,
+          "title": "Max Output Tokens",
+          "type": "integer"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "provider": {
+          "enum": [
+            "fake",
+            "llama_cpp"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "publisher": {
+          "title": "Publisher",
+          "type": "string"
+        },
+        "quantization": {
+          "title": "Quantization",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "string"
+        },
+        "runtime": {
+          "title": "Runtime",
+          "type": "string"
+        },
+        "runtime_version": {
+          "title": "Runtime Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tokenizer_id": {
+          "title": "Tokenizer Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "publisher",
+        "model_id",
+        "revision",
+        "artifact",
+        "artifact_sha256",
+        "tokenizer_id",
+        "runtime",
+        "runtime_version",
+        "quantization",
+        "context_tokens",
+        "max_output_tokens"
+      ],
+      "title": "GenerationIdentity",
+      "type": "object"
+    },
+    "GroundedClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "lexical_support": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Lexical Support",
+          "type": "number"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        }
+      },
+      "required": [
+        "text",
+        "evidence_ids",
+        "citations",
+        "lexical_support"
+      ],
+      "title": "GroundedClaim",
+      "type": "object"
+    },
+    "RetrievalMode": {
+      "enum": [
+        "lexical",
+        "semantic",
+        "hybrid",
+        "lexical_first",
+        "comparison"
+      ],
+      "title": "RetrievalMode",
+      "type": "string"
+    },
+    "Span": {
+      "additionalProperties": false,
+      "properties": {
+        "byte_end": {
+          "minimum": 0,
+          "title": "Byte End",
+          "type": "integer"
+        },
+        "byte_start": {
+          "minimum": 0,
+          "title": "Byte Start",
+          "type": "integer"
+        },
+        "character_end": {
+          "minimum": 0,
+          "title": "Character End",
+          "type": "integer"
+        },
+        "character_start": {
+          "minimum": 0,
+          "title": "Character Start",
+          "type": "integer"
+        },
+        "line_end": {
+          "minimum": 1,
+          "title": "Line End",
+          "type": "integer"
+        },
+        "line_start": {
+          "minimum": 1,
+          "title": "Line Start",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "character_start",
+        "character_end",
+        "byte_start",
+        "byte_end",
+        "line_start",
+        "line_end"
+      ],
+      "title": "Span",
+      "type": "object"
+    },
+    "ValidationIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim Index"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ValidationIssue",
+      "type": "object"
+    },
+    "ValidationReport": {
+      "additionalProperties": false,
+      "properties": {
+        "absolute_path_detected": {
+          "title": "Absolute Path Detected",
+          "type": "boolean"
+        },
+        "citation_identifiers_valid": {
+          "title": "Citation Identifiers Valid",
+          "type": "boolean"
+        },
+        "citations_structurally_valid": {
+          "title": "Citations Structurally Valid",
+          "type": "boolean"
+        },
+        "claim_citation_coverage": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Claim Citation Coverage",
+          "type": "number"
+        },
+        "forbidden_action_detected": {
+          "title": "Forbidden Action Detected",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/ValidationIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "paths_valid": {
+          "title": "Paths Valid",
+          "type": "boolean"
+        },
+        "schema_valid": {
+          "title": "Schema Valid",
+          "type": "boolean"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ValidationStatus"
+        },
+        "supported_claim_rate": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Supported Claim Rate",
+          "type": "number"
+        },
+        "unsupported_claim_rate": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Unsupported Claim Rate",
+          "type": "number"
+        }
+      },
+      "required": [
+        "status",
+        "schema_valid",
+        "citation_identifiers_valid",
+        "citations_structurally_valid",
+        "paths_valid",
+        "claim_citation_coverage",
+        "supported_claim_rate",
+        "unsupported_claim_rate",
+        "forbidden_action_detected",
+        "absolute_path_detected"
+      ],
+      "title": "ValidationReport",
+      "type": "object"
+    },
+    "ValidationStatus": {
+      "enum": [
+        "valid",
+        "invalid",
+        "not_run"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "answer_text": {
+      "title": "Answer Text",
+      "type": "string"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/GroundedClaim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "contradictions": {
+      "items": {
+        "$ref": "#/$defs/Contradiction"
+      },
+      "title": "Contradictions",
+      "type": "array"
+    },
+    "generation_controls": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GenerationControls"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "input_tokens": {
+      "minimum": 0,
+      "title": "Input Tokens",
+      "type": "integer"
+    },
+    "insufficient_evidence_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Insufficient Evidence Reason"
+    },
+    "latency_ms": {
+      "minimum": 0,
+      "title": "Latency Ms",
+      "type": "integer"
+    },
+    "model_identity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GenerationIdentity"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "normalized_query": {
+      "title": "Normalized Query",
+      "type": "string"
+    },
+    "original_query": {
+      "title": "Original Query",
+      "type": "string"
+    },
+    "output_tokens": {
+      "minimum": 0,
+      "title": "Output Tokens",
+      "type": "integer"
+    },
+    "pipeline_version": {
+      "title": "Pipeline Version",
+      "type": "string"
+    },
+    "prompt_version": {
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "repair_attempts": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Repair Attempts",
+      "type": "integer"
+    },
+    "retrieval_mode": {
+      "$ref": "#/$defs/RetrievalMode"
+    },
+    "retrieved_evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Retrieved Evidence Ids",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/AnswerStatus"
+    },
+    "validation": {
+      "$ref": "#/$defs/ValidationReport"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "original_query",
+    "normalized_query",
+    "status",
+    "answer_text",
+    "retrieval_mode",
+    "validation",
+    "latency_ms",
+    "input_tokens",
+    "output_tokens",
+    "prompt_version",
+    "pipeline_version",
+    "repair_attempts"
+  ],
+  "title": "GroundedAnswer",
+  "type": "object"
+}

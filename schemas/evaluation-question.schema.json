@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "PrivacyClassification": {
+      "enum": [
+        "public",
+        "internal",
+        "private",
+        "sensitive",
+        "excluded"
+      ],
+      "title": "PrivacyClassification",
+      "type": "string"
+    },
+    "SourceLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "block_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Block Id"
+        },
+        "heading": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heading"
+        },
+        "line_end": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line End"
+        },
+        "line_start": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Start"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "SourceLocator",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "acceptable_abstention_conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Acceptable Abstention Conditions",
+      "type": "array"
+    },
+    "expected_sources": {
+      "items": {
+        "$ref": "#/$defs/SourceLocator"
+      },
+      "minItems": 1,
+      "title": "Expected Sources",
+      "type": "array"
+    },
+    "hard_negatives": {
+      "items": {
+        "$ref": "#/$defs/SourceLocator"
+      },
+      "title": "Hard Negatives",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "privacy": {
+      "$ref": "#/$defs/PrivacyClassification"
+    },
+    "question": {
+      "title": "Question",
+      "type": "string"
+    },
+    "reasoning_mode": {
+      "title": "Reasoning Mode",
+      "type": "string"
+    },
+    "required_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Required Evidence",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "question",
+    "reasoning_mode",
+    "expected_sources",
+    "required_evidence",
+    "privacy"
+  ],
+  "title": "EvaluationQuestion",
+  "type": "object"
+}

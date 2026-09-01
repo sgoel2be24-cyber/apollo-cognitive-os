@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "GraphEdgeType": {
+      "enum": [
+        "contains_heading",
+        "contains_block",
+        "parent_heading",
+        "links_to_note",
+        "links_to_heading",
+        "links_to_block",
+        "embeds",
+        "tagged_with",
+        "has_alias",
+        "unresolved_reference"
+      ],
+      "title": "GraphEdgeType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "edge_type": {
+      "$ref": "#/$defs/GraphEdgeType"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "properties": {
+      "additionalProperties": true,
+      "title": "Properties",
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "source_id",
+    "target_id",
+    "edge_type"
+  ],
+  "title": "GraphEdge",
+  "type": "object"
+}

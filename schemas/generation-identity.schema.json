@@ -1,0 +1,93 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "artifact": {
+      "title": "Artifact",
+      "type": "string"
+    },
+    "artifact_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Artifact Sha256",
+      "type": "string"
+    },
+    "context_tokens": {
+      "minimum": 512,
+      "title": "Context Tokens",
+      "type": "integer"
+    },
+    "device": {
+      "const": "cpu",
+      "default": "cpu",
+      "title": "Device",
+      "type": "string"
+    },
+    "fingerprint": {
+      "default": "",
+      "title": "Fingerprint",
+      "type": "string"
+    },
+    "max_output_tokens": {
+      "minimum": 1,
+      "title": "Max Output Tokens",
+      "type": "integer"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "provider": {
+      "enum": [
+        "fake",
+        "llama_cpp"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "publisher": {
+      "title": "Publisher",
+      "type": "string"
+    },
+    "quantization": {
+      "title": "Quantization",
+      "type": "string"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "string"
+    },
+    "runtime": {
+      "title": "Runtime",
+      "type": "string"
+    },
+    "runtime_version": {
+      "title": "Runtime Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tokenizer_id": {
+      "title": "Tokenizer Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider",
+    "publisher",
+    "model_id",
+    "revision",
+    "artifact",
+    "artifact_sha256",
+    "tokenizer_id",
+    "runtime",
+    "runtime_version",
+    "quantization",
+    "context_tokens",
+    "max_output_tokens"
+  ],
+  "title": "GenerationIdentity",
+  "type": "object"
+}

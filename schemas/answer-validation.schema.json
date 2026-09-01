@@ -1,0 +1,126 @@
+{
+  "$defs": {
+    "ValidationIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim Index"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ValidationIssue",
+      "type": "object"
+    },
+    "ValidationStatus": {
+      "enum": [
+        "valid",
+        "invalid",
+        "not_run"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "absolute_path_detected": {
+      "title": "Absolute Path Detected",
+      "type": "boolean"
+    },
+    "citation_identifiers_valid": {
+      "title": "Citation Identifiers Valid",
+      "type": "boolean"
+    },
+    "citations_structurally_valid": {
+      "title": "Citations Structurally Valid",
+      "type": "boolean"
+    },
+    "claim_citation_coverage": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Claim Citation Coverage",
+      "type": "number"
+    },
+    "forbidden_action_detected": {
+      "title": "Forbidden Action Detected",
+      "type": "boolean"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/ValidationIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "paths_valid": {
+      "title": "Paths Valid",
+      "type": "boolean"
+    },
+    "schema_valid": {
+      "title": "Schema Valid",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/ValidationStatus"
+    },
+    "supported_claim_rate": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Supported Claim Rate",
+      "type": "number"
+    },
+    "unsupported_claim_rate": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Unsupported Claim Rate",
+      "type": "number"
+    }
+  },
+  "required": [
+    "status",
+    "schema_valid",
+    "citation_identifiers_valid",
+    "citations_structurally_valid",
+    "paths_valid",
+    "claim_citation_coverage",
+    "supported_claim_rate",
+    "unsupported_claim_rate",
+    "forbidden_action_detected",
+    "absolute_path_detected"
+  ],
+  "title": "ValidationReport",
+  "type": "object"
+}
